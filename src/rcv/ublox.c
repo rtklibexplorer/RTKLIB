@@ -1175,13 +1175,23 @@ static int decode_snav(raw_t *raw, int prn, int off)
         trace(2,"ubx rxmsfrbx snav length error: len=%d\n",raw->len);
         return -1;
     }
+    for (i=0;i<8;i++,p+=4) {
+        setbitu(buff,32*i,32,U4(p));
+    }
+    /* validate the SBAS L1 preamble: the u-blox decoder also reports SFRBX
+       blocks for SBAS signals without a decodable frame (preamble 0x53 is
+       fixed). Without this check every block is counted as a valid sbas
+       message, so sbs() grows and unusable messages end up in the nav data */
+    if (buff[0]!=0x53) {
+        trace(3,"ubx rxmsfrbx snav preamble error: prn=%3d pre=%02x\n",prn,buff[0]);
+        return 0;
+    }
+    if (raw->time.time==0) return 0; /* no time tag from RAWX yet */
+    
     tow=(int)time2gpst(timeadd(raw->time,-1.0),&week);
     raw->sbsmsg.prn=prn;
     raw->sbsmsg.tow=tow;
     raw->sbsmsg.week=week;
-    for (i=0;i<8;i++,p+=4) {
-        setbitu(buff,32*i,32,U4(p));
-    }
     memcpy(raw->sbsmsg.msg,buff,29);
     raw->sbsmsg.msg[28]&=0xC0;
     return 3;
