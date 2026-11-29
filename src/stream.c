@@ -1202,7 +1202,11 @@ static void set_tcp_keepalive(socket_t sock)
 #ifdef __linux__
     /* Detect dead peers after ~30+3*10 s -> state=0 -> reconnect.
        Without keepalive a half-open connection (e.g. caster IP change)
-       goes unnoticed (issue #166). */
+       goes unnoticed (issue #166).
+       First probe after 30 s of silence, three probes 10 s apart: an outage
+       shorter than ~60 s keeps the connection and the buffered data is sent
+       afterwards, only a dead peer is dropped. Not applied to server sockets,
+       see gentcp(). */
     int idle=30,intvl=10,cnt=3;
     setsockopt(sock,IPPROTO_TCP,TCP_KEEPIDLE ,(const char *)&idle ,sizeof(idle ));
     setsockopt(sock,IPPROTO_TCP,TCP_KEEPINTVL,(const char *)&intvl,sizeof(intvl));
@@ -1230,7 +1234,10 @@ static int gentcp(tcp_t *tcp, int type, char *msg)
         tcp->state=-1;
         return 0;
     }
-    set_tcp_keepalive(tcp->sock);
+    /* Keepalive nur auf Client-Sockets (type!=0, siehe gentcp): ein Server
+       soll eine Verbindung nicht wegen einer kurzen Stoerung schliessen -
+       der Client liefert seinen Rueckstand nach, sobald die Strecke steht. */
+    if (type!=0) set_tcp_keepalive(tcp->sock);
     memset(&tcp->addr,0,sizeof(tcp->addr));
     tcp->addr.sin_family=AF_INET;
     tcp->addr.sin_port=htons(tcp->port);
