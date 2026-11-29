@@ -1193,6 +1193,22 @@ static int send_nb(socket_t sock, const uint8_t *buff, int n, int *err)
     *err = 0;
     return ns;
 }
+/* set tcp keepalive ---------------------------------------------------------*/
+static void set_tcp_keepalive(socket_t sock)
+{
+    int on=1;
+    
+    setsockopt(sock,SOL_SOCKET,SO_KEEPALIVE,(const char *)&on,sizeof(on));
+#ifdef __linux__
+    /* Detect dead peers after ~30+3*10 s -> state=0 -> reconnect.
+       Without keepalive a half-open connection (e.g. caster IP change)
+       goes unnoticed (issue #166). */
+    int idle=30,intvl=10,cnt=3;
+    setsockopt(sock,IPPROTO_TCP,TCP_KEEPIDLE ,(const char *)&idle ,sizeof(idle ));
+    setsockopt(sock,IPPROTO_TCP,TCP_KEEPINTVL,(const char *)&intvl,sizeof(intvl));
+    setsockopt(sock,IPPROTO_TCP,TCP_KEEPCNT  ,(const char *)&cnt  ,sizeof(cnt  ));
+#endif
+}
 /* generate tcp socket -------------------------------------------------------*/
 static int gentcp(tcp_t *tcp, int type, char *msg)
 {
@@ -1214,6 +1230,7 @@ static int gentcp(tcp_t *tcp, int type, char *msg)
         tcp->state=-1;
         return 0;
     }
+    set_tcp_keepalive(tcp->sock);
     memset(&tcp->addr,0,sizeof(tcp->addr));
     tcp->addr.sin_family=AF_INET;
     tcp->addr.sin_port=htons(tcp->port);
