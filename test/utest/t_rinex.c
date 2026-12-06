@@ -208,6 +208,34 @@ void utest6(void)
     }
     printf("%s utest6 : OK\n",__FILE__);
 }
+/* readrnx(): RINEX 3.05 GLONASS nav, L1/L2 group delay difference not known */
+void utest7(void)
+{
+    char file[]="../data/rinex/glo_dtau_305.rnx";
+    nav_t nav={0};
+    int i,n=0;
+
+    readrnx(file,1,"",NULL,&nav,NULL);
+    for (i=0;i<nav.ng;i++) {
+        if (nav.geph[i].sat==0) continue;
+        n++;
+        printf("sat=%2d dtaun=%.12E sva=%d svh=%d\n",nav.geph[i].sat,
+               nav.geph[i].dtaun,nav.geph[i].sva,nav.geph[i].svh);
+        if (nav.geph[i].sat==satno(SYS_GLO,1)) {
+            /* .999999999999E+09 (not known) must not be used as a delay */
+            assert(nav.geph[i].dtaun==0.0);
+            assert(nav.geph[i].sva==15);
+        }
+        else if (nav.geph[i].sat==satno(SYS_GLO,2)) {
+            /* a broadcast value is kept as it is */
+            assert(fabs(nav.geph[i].dtaun-(-2.793967723846E-09))<1E-20);
+            assert(nav.geph[i].sva==2);
+        }
+        else assert(0);
+    }
+    assert(n==2);
+    printf("%s utest7 : OK\n",__FILE__);
+}
 int main(int argc, char **argv)
 {
     utest1();
@@ -216,5 +244,6 @@ int main(int argc, char **argv)
     utest4();
     utest5();
     utest6();
+    utest7();
     return 0;
 }
