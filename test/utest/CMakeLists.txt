@@ -22,6 +22,12 @@ if(UNIX)
     target_link_libraries(t_ntripc rtklib)
     add_test(NAME ntripc_request_timeout COMMAND t_ntripc)
     set_tests_properties(ntripc_request_timeout PROPERTIES TIMEOUT 15)
+
+    # UBX decoder + rtk server input buffer handling (TODO_UBXchc.md)
+    add_executable(t_ubx t_ubx.c)
+    target_link_libraries(t_ubx rtklib)
+    add_test(NAME ubx_test COMMAND t_ubx)
+    set_tests_properties(ubx_test PROPERTIES TIMEOUT 30)
 endif()
 
 add_executable(t_matrix t_matrix.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/preceph.c)
