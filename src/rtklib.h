@@ -33,6 +33,9 @@
 #ifdef __APPLE__
 #define _DARWIN_C_SOURCE
 #endif
+#if defined(__QNX__) && !defined(_QNX_SOURCE)
+#define _QNX_SOURCE   /* expose BSD/QNX extensions (sockets, termios rates) */
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdarg.h>

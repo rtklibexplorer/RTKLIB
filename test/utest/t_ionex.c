@@ -61,7 +61,7 @@ void utest1(void)
     char *file1="../data/sp3/igrg3380.10j";
     char *file2="../data/sp3/igrg3380.10i";
     char *file3="../data/sp3/igrg33*0.10i";
-    nav_t nav={0};
+    static nav_t nav={0};
     
     printf("file=%s\n",file1);
     readtec(file1,&nav,0);
@@ -87,7 +87,7 @@ void utest1(void)
 void utest2(void)
 {
     char *file3="../data/sp3/igrg33*0.10i";
-    nav_t nav={0};
+    static nav_t nav={0};
     gtime_t time1,time2,time3,time4;
     double ep1  []={2010,12, 4, 0, 0, 0};
     double ep2  []={2010,12, 5,23,59,59};
@@ -140,7 +140,7 @@ void utest3(void)
 {
     FILE *fp;
     char *file3="../data/sp3/igrg33*0.10i";
-    nav_t nav={0};
+    static nav_t nav={0};
     gtime_t time1;
     double ep1[]={2010,12, 5, 0, 0, 0};
     double delay,var,pos[3]={0},azel[]={0.0,PI/2};
@@ -196,7 +196,7 @@ void utest4(void)
 {
     FILE *fp;
     char *file3="../data/sp3/igrg33*0.10i";
-    nav_t nav={0};
+    static nav_t nav={0};
     gtime_t time1;
     double ep1[]={2010,12, 3,12, 0, 0};
     double delay,var,pos[3]={25*D2R,135*D2R,0};
