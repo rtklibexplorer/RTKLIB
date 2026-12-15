@@ -8,7 +8,7 @@
 *           2016/09/19 1.1  change api vt_open()
 *-----------------------------------------------------------------------------*/
 #ifndef WIN32
-#define _POSIX_C_SOURCE 2
+#define _POSIX_C_SOURCE 200112L
 #endif
 #include <stdio.h>
 #include <stdlib.h>
