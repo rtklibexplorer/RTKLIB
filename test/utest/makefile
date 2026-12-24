@@ -7,7 +7,7 @@ LDLIBS = -lm -llapack -lblas
 CC = gcc
 
 BIN    = t_matrix t_time t_coord t_rinex t_lambda t_atmos t_misc t_preceph t_gloeph \
-t_geoid t_ppp t_ionex t_tle
+t_geoid t_ppp t_ionex t_tle t_pntpos
 
 all        : $(BIN)
 t_matrix   : t_matrix.o rtkcmn.o trace.o preceph.o
@@ -24,6 +24,7 @@ t_ppp      : t_ppp.o rtkcmn.o trace.o ephemeris.o preceph.o sbas.o ionex.o pntpo
 t_ppp      : lambda.o tides.o
 t_ionex    : t_ionex.o rtkcmn.o trace.o preceph.o ionex.o
 t_tle      : t_tle.o rtkcmn.o trace.o rinex.o ephemeris.o sbas.o preceph.o tle.o
+t_pntpos   : t_pntpos.o rtkcmn.o trace.o ephemeris.o preceph.o sbas.o ionex.o pntpos.o
 
 rtkcmn.o   : $(SRC)/rtklib.h $(SRC)/rtkcmn.c
 	$(CC) -c $(CFLAGS) $(SRC)/rtkcmn.c

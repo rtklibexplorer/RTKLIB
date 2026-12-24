@@ -397,6 +397,29 @@ static int valsol(const double *azel, const int *vsat, int n,
     }
     return 1;
 }
+/* receiver clock bias for solution time (m) ----------------------------------
+* x[3] is constrained to 0 if no satellite uses it (e.g. GLONASS only). The
+* clock bias is then in the time system offset of the used satellites.
+*-----------------------------------------------------------------------------*/
+static double rcvclk(const obsd_t *obs, int n, const int *vsat, const double *x)
+{
+    int i,k=0;
+
+    for (i=0;i<n&&i<MAXOBS;i++) {
+        if (!vsat[i]) continue;
+        switch (satsys(obs[i].sat,NULL)) {
+            case SYS_GLO: k=4; break;
+            case SYS_GAL: k=5; break;
+            case SYS_CMP: k=6; break;
+            case SYS_IRN: k=7; break;
+#ifdef QZSDT
+            case SYS_QZS: k=8; break;
+#endif
+            default: return x[3];
+        }
+    }
+    return k?x[3]+x[k]:x[3];
+}
 /* estimate receiver position ------------------------------------------------*/
 static int estpos(const obsd_t *obs, int n, const double *rs, const double *dts,
                   const double *vare, const int *svh, const nav_t *nav,
@@ -438,7 +461,7 @@ static int estpos(const obsd_t *obs, int n, const double *rs, const double *dts,
         }
         if (norm(dx,NX)<1E-4) {
             sol->type=0;
-            sol->time=timeadd(obs[0].time,-x[3]/CLIGHT);
+            sol->time=timeadd(obs[0].time,-rcvclk(obs,n,vsat,x)/CLIGHT);
             sol->dtr[0]=x[3]/CLIGHT; /* receiver clock bias (s) */
             sol->dtr[1]=x[4]/CLIGHT; /* GLO-GPS time offset (s) */
             sol->dtr[2]=x[5]/CLIGHT; /* GAL-GPS time offset (s) */
