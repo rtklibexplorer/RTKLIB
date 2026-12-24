@@ -1397,13 +1397,49 @@ static int decode_seph(double ver, int sat, gtime_t toc, double *data,
 
     return 1;
 }
+/* read RINEX 4 ionosphere parameters ------------------------------------------
+* read the "> ION" record after its first line, e.g. "> ION G12 LNAV"
+*-----------------------------------------------------------------------------*/
+static void readrnxion(FILE *fp, const char *rec, nav_t *nav)
+{
+    double data[8],*ion;
+    char buff[MAXRNXLEN];
+    int i,j,k,n=8;
+
+    if      (rec[6]=='G'&&!strncmp(rec+10,"LNAV",4)) ion=nav->ion_gps;
+    else if (rec[6]=='J'&&!strncmp(rec+10,"LNAV",4)) ion=nav->ion_qzs;
+    else if (rec[6]=='I'&&!strncmp(rec+10,"LNAV",4)) ion=nav->ion_irn;
+    else if (rec[6]=='C'&&!strncmp(rec+10,"D1D2",4)) ion=nav->ion_cmp;
+    else if (rec[6]=='E'&&!strncmp(rec+10,"IFNV",4)) {ion=nav->ion_gal; n=3;}
+    else return;
+
+    /* the epoch takes the first field of the first line */
+    for (i=0,k=1;i<n;k=0) {
+        if (!fgets(buff,MAXRNXLEN,fp)) return;
+        for (j=k;j<4&&i<n;j++) data[i++]=str2num(buff,4+j*19,19);
+    }
+    for (i=0;i<n;i++) ion[i]=data[i];
+}
+/* test RINEX 4 ephemeris record with the layout of RINEX 3 ------------------*/
+static int iseph3(const char *rec)
+{
+    const char *msgs[]={"LNAV","FDMA","INAV","FNAV","D1","D2","SBAS"};
+    int i;
+
+    if (strncmp(rec,"> EPH ",6)) return 0;
+    for (i=0;i<7;i++) {
+        if (!strncmp(rec+10,msgs[i],strlen(msgs[i]))) return 1;
+    }
+    return 0;
+}
 /* read RINEX navigation data body -------------------------------------------*/
 static int readrnxnavb(FILE *fp, const char *opt, double ver, int sys,
-                       int *type, eph_t *eph, geph_t *geph, seph_t *seph)
+                       int *type, eph_t *eph, geph_t *geph, seph_t *seph,
+                       nav_t *nav)
 {
     gtime_t toc;
     double data[64];
-    int i=0,j,prn,sat=0,sp=3,mask;
+    int i=0,j,prn,sat=0,sp=3,mask,skip=0;
     char buff[MAXRNXLEN],id[8]="",*p;
 
     trace(4,"readrnxnavb: ver=%.2f sys=%d\n",ver,sys);
@@ -1418,6 +1454,15 @@ static int readrnxnavb(FILE *fp, const char *opt, double ver, int sys,
 
         if (i==0) {
 
+            /* record type (ver.4), skip records other than ephemeris */
+            if (ver>=4.00-VER_EPS) {
+                if (buff[0]=='>') {
+                    skip=!iseph3(buff);
+                    if (!strncmp(buff,"> ION ",6)) readrnxion(fp,buff,nav);
+                    continue;
+                }
+                if (skip) continue;
+            }
             /* decode satellite field */
             if (ver>=3.00-VER_EPS||sys==SYS_GAL||sys==SYS_QZS) { /* ver.3 or GAL/QZS */
                 snprintf(id,8,"%.3s",buff);
@@ -1542,7 +1587,7 @@ static int readrnxnav(FILE *fp, const char *opt, double ver, int sys,
     if (!nav) return 0;
 
     /* read RINEX navigation data body */
-    while ((stat=readrnxnavb(fp,opt,ver,sys,&type,&eph,&geph,&seph))>=0) {
+    while ((stat=readrnxnavb(fp,opt,ver,sys,&type,&eph,&geph,&seph,nav))>=0) {
 
         /* add ephemeris to navigation data */
         if (stat) {
@@ -2058,7 +2103,8 @@ extern int input_rnxctr(rnxctr_t *rnx, FILE *fp)
         case 'J': sys=SYS_QZS ; break; /* extension */
         default: return 0;
     }
-    if ((stat=readrnxnavb(fp,rnx->opt,rnx->ver,sys,&type,&eph,&geph,&seph))<=0) {
+    if ((stat=readrnxnavb(fp,rnx->opt,rnx->ver,sys,&type,&eph,&geph,&seph,
+                          &rnx->nav))<=0) {
         return stat<0?-2:0;
     }
     if (type==1) { /* GLONASS ephemeris */
