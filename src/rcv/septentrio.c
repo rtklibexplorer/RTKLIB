@@ -2493,13 +2493,11 @@ static int decode_glonav(raw_t *raw){
         trace(2, "SBF decode_glonav frame length error: len=%d\n", raw->len);
         return -1;
     }
-    prn = U1(p+6)-37;
-    sat = satno(SYS_GLO, prn);
+    /* SVID 38-61: R01-R24, 63-68: R25-R30 */
+    sat = svid2sat(U1(p+6));
 
-    if (sat == 0) return -1;
-
-    if (!(prn>=1 && prn<=24)){
-        trace(2, "SBF decode_glonav prn error: sat=%d\n", prn);
+    if (sat == 0 || satsys(sat, &prn) != SYS_GLO) {
+        trace(2, "SBF decode_glonav svid error: svid=%d\n", U1(p+6));
         return -1;
     }
 
