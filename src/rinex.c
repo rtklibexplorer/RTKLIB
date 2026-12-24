@@ -1352,7 +1352,8 @@ static int decode_geph(double ver, int sat, gtime_t toc, double *data,
 
     if (ver >= 3.05-VER_EPS) {
       geph->flags = (int)data[15]; // Status flags
-      geph->dtaun = data[16];
+      /* L1/L2 group delay difference, .999999999999E+09 if not known */
+      geph->dtaun = fabs(data[16]) < 0.999E9 ? data[16] : 0.0;
       geph->sva = (int)data[17];
       geph->svh |= ((int)data[18]) << 1; // Extended SVH
     }
