@@ -127,9 +127,12 @@ static double degfcorr(int ai)
 /* decode type 1: prn masks --------------------------------------------------*/
 static int decode_sbstype1(const sbsmsg_t *msg, sbssat_t *sbssat)
 {
-    int i,n,sat;
+    const sbssat_t old=*sbssat;
+    int i,j,n,sat;
     
     trace(4,"decode_sbstype1:\n");
+    
+    memset(sbssat->sat,0,sizeof(sbssat->sat));
     
     for (i=1,n=0;i<=210&&n<MAXSAT;i++) {
         if (getbitu(msg->msg,13+i,1)) {
@@ -141,6 +144,10 @@ static int decode_sbstype1(const sbsmsg_t *msg, sbssat_t *sbssat)
            else if (i<=192) sat=satno(SYS_SBS,i+10); /* 183-192: qzss ref [2] */
            else if (i<=202) sat=satno(SYS_QZS,i);    /* 193-202: qzss ref [2] */
            else             sat=0;                   /* 203-   : reserved */
+           /* a satellite can move to another slot: keep its own corrections */
+           for (j=0;sat&&j<old.nsat;j++) {
+               if (old.sat[j].sat==sat) {sbssat->sat[n]=old.sat[j]; break;}
+           }
            sbssat->sat[n++].sat=sat;
         }
     }
