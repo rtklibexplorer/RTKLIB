@@ -65,9 +65,9 @@ void utest1(void)
     char file4[]="../data/rinex/07590920.05n";
     char file5[]="../data/rinex/30400920.05o";
     char file6[]="../data/rinex/30400920.05n";
-    obs_t obs={0};
-    nav_t nav={0};
-    sta_t sta={""};
+    static obs_t obs={0};
+    static nav_t nav={0};
+    static sta_t sta={""};
     int n,stat;
 
     stat=readrnx(file1,1,"",&obs,&nav,&sta);
@@ -103,9 +103,9 @@ void utest2(void)
     char file1[]="../data/rinex/07590920.05o";
     char file2[]="../data/rinex/07590920.05n";
     int n;
-    obs_t obs={0};
-    nav_t nav={0};
-    sta_t sta={""};
+    static obs_t obs={0};
+    static nav_t nav={0};
+    static sta_t sta={""};
 
     ts=epoch2time(ep1);
     te=epoch2time(ep2);
@@ -154,7 +154,7 @@ static rnxopt_t opt2= {
 /* outrneobsh() */
 void utest3(void)
 {
-    nav_t nav={0};
+    static nav_t nav={0};
 
     outrnxobsh(stdout,&opt1,&nav);
     outrnxobsh(stdout,&opt2,&nav);
@@ -165,7 +165,7 @@ void utest3(void)
 void utest4(void)
 {
     char file[]="../data/rinex/07590920.05o";
-    obs_t obs={0};
+    static obs_t obs={0};
     int i,j;
 
     readrnx(file,1,"",&obs,NULL,NULL);
@@ -184,7 +184,7 @@ void utest5(void)
     char file1[]="../data/rinex/07590920.05n";
     double ion[]={1E9,2E-4,3E8,4E3,-4E-3,-5E99,-6E-33,-9E-123};
     double utc[]={1E9,2E4,3E2,-9999};
-    nav_t nav={0};
+    static nav_t nav={0};
     int i;
     for (i=0;i<8;i++) nav.ion_gps[i]=ion[i];
     for (i=0;i<4;i++) nav.utc_gps[i]=utc[i];
@@ -200,7 +200,7 @@ void utest5(void)
 void utest6(void)
 {
     char file[]="../data/rinex/07590920.05n";
-    nav_t nav={0};
+    static nav_t nav={0};
     int i;
     readrnx(file,1,"",NULL,&nav,NULL);
     for (i=0;i<nav.n;i++) {
