@@ -24,6 +24,10 @@ if(UNIX)
     set_tests_properties(ntripc_request_timeout PROPERTIES TIMEOUT 15)
 endif()
 
+add_executable(t_rtcm3e t_rtcm3e.c)
+target_link_libraries(t_rtcm3e rtklib)
+add_test(NAME rtcm3e_missing_phase COMMAND t_rtcm3e)
+
 add_executable(t_matrix t_matrix.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/preceph.c)
 target_link_libraries(t_matrix m ${BASE_LIBRARIES})
 
