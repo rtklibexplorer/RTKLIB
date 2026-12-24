@@ -2493,13 +2493,11 @@ static int decode_glonav(raw_t *raw){
         trace(2, "SBF decode_glonav frame length error: len=%d\n", raw->len);
         return -1;
     }
-    prn = U1(p+6)-37;
-    sat = satno(SYS_GLO, prn);
+    /* SVID 38-61: R01-R24, 63-68: R25-R30 */
+    sat = svid2sat(U1(p+6));
 
-    if (sat == 0) return -1;
-
-    if (!(prn>=1 && prn<=24)){
-        trace(2, "SBF decode_glonav prn error: sat=%d\n", prn);
+    if (sat == 0 || satsys(sat, &prn) != SYS_GLO) {
+        trace(2, "SBF decode_glonav svid error: svid=%d\n", U1(p+6));
         return -1;
     }
 
@@ -2572,7 +2570,7 @@ static int decode_gloutc(raw_t *raw)
     /* byte 10-11: N: calendar day number within 4 year period */
     raw->nav.utc_glo[1] = R4(p + 12);                                 /*  tau_GPS */
     raw->nav.utc_glo[0] = R8(p + 16);                                 /*  tau_c */
-    raw->nav.utc_glo[2] = U4(p + 24);                                 /*  B1 */
+    raw->nav.utc_glo[2] = R4(p + 24);                                 /*  B1 */
     raw->nav.utc_glo[3] = R4(p + 28);                                 /*  B2 */
 
     if (raw->outtype) {
@@ -3272,7 +3270,7 @@ static int decode_geonav(raw_t *raw)
 /* type 2-5,0: fast corrections ---------------------------------------*/
 static int decode_sbsfast(raw_t *raw)
 {
-    int i, j;
+    int i, j, no;
     int prn, sat;
     uint8_t sbLength, sbCount, iodf, type;
     double prc_old, dt;
@@ -3311,8 +3309,10 @@ static int decode_sbsfast(raw_t *raw)
     if (type > 5 || type == 1) return -1;
 
     for (i=0; i<sbCount; i++) {
-        j = U1(p+12+i*sbLength+1);
-        if (j >= raw->nav.sbssat.nsat) break;
+        /* PRNMaskNo: sequence number in the PRN mask, 0 if the sub-block is to be discarded */
+        no = U1(p+12+i*sbLength);
+        if (no == 0 || no > raw->nav.sbssat.nsat) continue;
+        j = no-1;
         t0_old = raw->nav.sbssat.sat[j].fcorr.t0;
         prc_old = raw->nav.sbssat.sat[j].fcorr.prc;
 
