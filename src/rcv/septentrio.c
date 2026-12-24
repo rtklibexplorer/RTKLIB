@@ -2572,7 +2572,7 @@ static int decode_gloutc(raw_t *raw)
     /* byte 10-11: N: calendar day number within 4 year period */
     raw->nav.utc_glo[1] = R4(p + 12);                                 /*  tau_GPS */
     raw->nav.utc_glo[0] = R8(p + 16);                                 /*  tau_c */
-    raw->nav.utc_glo[2] = U4(p + 24);                                 /*  B1 */
+    raw->nav.utc_glo[2] = R4(p + 24);                                 /*  B1 */
     raw->nav.utc_glo[3] = R4(p + 28);                                 /*  B2 */
 
     if (raw->outtype) {
