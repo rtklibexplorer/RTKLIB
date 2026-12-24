@@ -3270,7 +3270,7 @@ static int decode_geonav(raw_t *raw)
 /* type 2-5,0: fast corrections ---------------------------------------*/
 static int decode_sbsfast(raw_t *raw)
 {
-    int i, j;
+    int i, j, no;
     int prn, sat;
     uint8_t sbLength, sbCount, iodf, type;
     double prc_old, dt;
@@ -3309,8 +3309,10 @@ static int decode_sbsfast(raw_t *raw)
     if (type > 5 || type == 1) return -1;
 
     for (i=0; i<sbCount; i++) {
-        j = U1(p+12+i*sbLength+1);
-        if (j >= raw->nav.sbssat.nsat) break;
+        /* PRNMaskNo: sequence number in the PRN mask, 0 if the sub-block is to be discarded */
+        no = U1(p+12+i*sbLength);
+        if (no == 0 || no > raw->nav.sbssat.nsat) continue;
+        j = no-1;
         t0_old = raw->nav.sbssat.sat[j].fcorr.t0;
         prc_old = raw->nav.sbssat.sat[j].fcorr.prc;
 
