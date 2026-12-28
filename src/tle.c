@@ -168,7 +168,7 @@ static void SGP4_STR3(double tsince, const tled_t *data, double *rs)
     tempa=1.0-c1*tsince;
     tempe=bstar*c4*tsince;
     templ=t2cof*tsq;
-    if (isimp==1) {
+    if (isimp!=1) {
         delomg=omgcof*tsince;
         delm=xmcof*(pow(1.0+eta*cos(xmdf),3.0)-delmo);
         temp=delomg+delm;
