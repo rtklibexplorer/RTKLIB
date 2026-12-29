@@ -208,6 +208,38 @@ void utest6(void)
     }
     printf("%s utest6 : OK\n",__FILE__);
 }
+/* RINEX 2 GPS NAV: the streaming reader must return the same ephemerides
+ * as the file reader. Older records carry a PRN but no system letter. */
+void utest7(void)
+{
+    char file[]="../data/rinex/brdc1820.10n";
+    rnxctr_t *rnx=(rnxctr_t *)calloc(1,sizeof(rnxctr_t));
+    nav_t nav={0};
+    FILE *fp=fopen(file,"r");
+    int i=0,stat;
+
+    assert(fp&&rnx);
+    readrnx(file,1,"",NULL,&nav,NULL);
+    assert(nav.n>0);
+    stat=init_rnxctr(rnx);
+    assert(stat==1);
+    stat=open_rnxctr(rnx,fp);
+    assert(stat==1);
+    while ((stat=input_rnxctr(rnx,fp))>=0) {
+        if (!stat) continue;
+        assert(stat==2&&i<nav.n);
+        assert(rnx->ephsat==nav.eph[i].sat);
+        assert(rnx->nav.eph[rnx->ephsat-1].iode==nav.eph[i].iode);
+        assert(timediff(rnx->time,nav.eph[i].ttr)==0.0);
+        i++;
+    }
+    assert(stat==-2&&i==nav.n);
+    free_rnxctr(rnx);
+    free(rnx);
+    freenav(&nav,0xFF);
+    fclose(fp);
+    printf("%s utest7 : %d ephemerides OK\n",__FILE__,i);
+}
 int main(int argc, char **argv)
 {
     utest1();
@@ -216,5 +248,6 @@ int main(int argc, char **argv)
     utest4();
     utest5();
     utest6();
+    utest7();
     return 0;
 }

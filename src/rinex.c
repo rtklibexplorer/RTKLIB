@@ -2051,7 +2051,7 @@ extern int input_rnxctr(rnxctr_t *rnx, FILE *fp)
     }
     /* read RINEX NAV data */
     switch (rnx->type) {
-        case 'N': sys=SYS_NONE; break;
+        case 'N': sys=rnx->sys; break; /* RINEX 2 needs the header system */
         case 'G': sys=SYS_GLO ; break;
         case 'H': sys=SYS_SBS ; break;
         case 'L': sys=SYS_GAL ; break; /* extension */
