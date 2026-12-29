@@ -114,7 +114,7 @@ static void SGP4_STR3(double tsince, const tled_t *data, double *rs)
     c1=bstar*c2;
     sinio=sin(xincl);
     a3ovk2=-XJ3/CK2*pow(AE,3.0);
-    c3=coef*tsi*a3ovk2*xnodp*AE*sinio/eo;
+    c3=eo>1E-4?coef*tsi*a3ovk2*xnodp*AE*sinio/eo:0.0;
     x1mth2=1.0-theta2;
     c4=2.0*xnodp*coef1*aodp*betao2*(eta*
             (2.0+0.5*etasq)+eo*(0.5+2.0*etasq)-2.0*CK2*tsi/
@@ -135,7 +135,7 @@ static void SGP4_STR3(double tsince, const tled_t *data, double *rs)
     xnodot=xhdot1+(0.5*temp2*(4.0-19.0*theta2)+2.0*temp3*(3.0-
             7.0*theta2))*cosio;
     omgcof=bstar*c3*cos(omegao);
-    xmcof=-TOTHRD*coef*bstar*AE/eeta;
+    xmcof=eo>1E-4?-TOTHRD*coef*bstar*AE/eeta:0.0;
     xnodcf=3.5*betao2*xhdot1*c1;
     t2cof=1.5*c1;
     xlcof=0.125*a3ovk2*sinio*(3.0+5.0*cosio)/(1.0+cosio);
