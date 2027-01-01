@@ -1169,19 +1169,40 @@ static int decode_gnav(raw_t *raw, int sat, int off, int frq)
 static int decode_snav(raw_t *raw, int prn, int off)
 {
     int i,tow,week;
-    uint8_t *p=raw->buff+6+off,buff[32];
+    uint8_t *p=raw->buff+6+off,buff[32],m[29],f[29];
     
     if (raw->len<40+off) {
         trace(2,"ubx rxmsfrbx snav length error: len=%d\n",raw->len);
         return -1;
     }
+    for (i=0;i<8;i++,p+=4) {
+        setbitu(buff,32*i,32,U4(p));
+    }
+    /* validate the SBAS message with CRC-24Q over the 226 data bits, the same
+       check as sbsdecodemsg() in sbas.c. The u-blox decoder also reports SFRBX
+       blocks for SBAS signals without a decodable frame, and without this
+       check every block is counted as a valid sbas message (sbs() grows and
+       unusable messages end up in the nav data).
+       The preamble alone is NOT a valid filter: the SBAS L1 preamble has
+       24 bits spread over three successive messages (0x53, 0x9A, 0xC6), so a
+       test for 0x53 only keeps one of three valid messages
+       (rtklibexplorer/RTKLIB#969, JRusak). CRC-24Q rejects the empty blocks
+       (e.g. 0x53 followed by zeros) and needs no preamble check.
+       Note: TRK-SFRBX (off=13) carries the same 8 words incl. the CRC bits. */
+    memcpy(m,buff,29);
+    m[28]&=0xC0;
+    for (i=28;i>0;i--) f[i]=(uint8_t)((m[i]>>6)+(m[i-1]<<2));
+    f[0]=(uint8_t)(m[0]>>6);
+    if (rtk_crc24q(f,29)!=getbitu(buff,226,24)) {
+        trace(3,"ubx rxmsfrbx snav crc error: prn=%3d pre=%02x\n",prn,buff[0]);
+        return 0;
+    }
+    if (raw->time.time==0) return 0; /* no time tag from RAWX yet */
+    
     tow=(int)time2gpst(timeadd(raw->time,-1.0),&week);
     raw->sbsmsg.prn=prn;
     raw->sbsmsg.tow=tow;
     raw->sbsmsg.week=week;
-    for (i=0;i<8;i++,p+=4) {
-        setbitu(buff,32*i,32,U4(p));
-    }
     memcpy(raw->sbsmsg.msg,buff,29);
     raw->sbsmsg.msg[28]&=0xC0;
     return 3;
