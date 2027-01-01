@@ -107,7 +107,7 @@
         <DCC_IncludePath>..\..\..\rtklib_extlex;..\..\extlex;..\..\qzslex;..\..\..\src\rcv;..\..\..\src;..\appcmn;G:\rtklib_2.2\app\rtknavi;C:\Users\ttaka\Documents\Borland Studio Projects;$(BDS)\lib;$(BDS)\lib\obj;$(DCC_IncludePath)</DCC_IncludePath>
         <ILINK_ObjectSearchPath>..\..\..\rtklib_extlex;..\..\extlex;..\..\qzslex;..\..\..\src\rcv;..\..\..\src;..\appcmn;G:\rtklib_2.2\app\rtknavi;$(ILINK_ObjectSearchPath)</ILINK_ObjectSearchPath>
         <BCC_SmartPCHCache>false</BCC_SmartPCHCache>
-        <AllPackageLibs>rtl.lib;vcl.lib;vclx.lib;bindengine.lib;vclie.lib;bcbie.lib</AllPackageLibs>
+        <AllPackageLibs>rtl.lib;vcl.lib;vclx.lib;bindengine.lib;vclie.lib</AllPackageLibs>
         <DCC_UnitSearchPath>..\..\..\rtklib_extlex;..\..\extlex;..\..\qzslex;..\..\..\src\rcv;..\..\..\src;..\appcmn;G:\rtklib_2.2\app\rtknavi;C:\Users\ttaka\Documents\Borland Studio Projects;$(BDS)\lib;$(BDS)\lib\obj;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_ResourcePath>..\..\..\rtklib_extlex;..\..\extlex;..\..\qzslex;..\..\..\src\rcv;..\..\..\src;..\appcmn;G:\rtklib_2.2\app\rtknavi;$(DCC_ResourcePath)</DCC_ResourcePath>
         <DCC_CBuilderOutput>JPHNE</DCC_CBuilderOutput>
@@ -182,7 +182,7 @@
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <LinkPackageStatics>rtl.lib;vcl.lib;vclx.lib;bindengine.lib;vclie.lib;bcbie.lib</LinkPackageStatics>
+        <LinkPackageStatics>rtl.lib;vcl.lib;vclx.lib;bindengine.lib;vclie.lib</LinkPackageStatics>
         <BT_BuildType>Debug</BT_BuildType>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64x)'!=''">
@@ -210,7 +210,7 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <LinkPackageStatics>rtl.lib;vcl.lib;vclx.lib;bindengine.lib;vclie.lib;bcbie.lib</LinkPackageStatics>
+        <LinkPackageStatics>rtl.lib;vcl.lib;vclx.lib;bindengine.lib;vclie.lib</LinkPackageStatics>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <BT_BuildType>Debug</BT_BuildType>

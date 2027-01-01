@@ -3,10 +3,10 @@
 #define gmviewH
 //---------------------------------------------------------------------------
 #include <System.Classes.hpp>
+#include <SHDocVw.hpp>
 #include <Vcl.Controls.hpp>
 #include <Vcl.StdCtrls.hpp>
 #include <Vcl.Forms.hpp>
-#include "SHDocVw_OCX.h"
 #include <Vcl.ExtCtrls.hpp>
 #include <Vcl.OleCtrls.hpp>
 #include <Vcl.Buttons.hpp>
@@ -18,7 +18,7 @@ __published:
 	TPanel *Panel2;
 	TButton *BtnClose;
 	TSpeedButton *BtnHome;
-	TCppWebBrowser *WebBrowser;
+	TWebBrowser *WebBrowser;
 	void __fastcall BtnCloseClick(TObject *Sender);
 	void __fastcall BtnHomeClick(TObject *Sender);
 	void __fastcall FormShow(TObject *Sender);

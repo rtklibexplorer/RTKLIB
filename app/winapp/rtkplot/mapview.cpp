@@ -19,7 +19,7 @@
 
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
-#pragma link "SHDocVw_OCX"
+#pragma link "SHDocVw"
 #pragma resource "*.dfm"
 
 TMapView *MapView;
@@ -165,7 +165,7 @@ void __fastcall TMapView::ShowMapLL(void)
     fclose(ofp);
 
     UnicodeString url="file://"+ofile;
-    Browser1->Navigate(url.c_str());
+    Browser1->Navigate(url);
     Timer1->Enabled=true;
 }
 //---------------------------------------------------------------------------
@@ -214,7 +214,7 @@ void __fastcall TMapView::ShowMapGM(void)
     fclose(ofp);
      
     UnicodeString url="file://"+ofile;
-    Browser2->Navigate(url.c_str());
+    Browser2->Navigate(url);
     Timer2->Enabled=true;
 }
 //---------------------------------------------------------------------------
@@ -309,7 +309,7 @@ void __fastcall TMapView::HideMark(int index)
 //---------------------------------------------------------------------------
 int __fastcall TMapView::GetState(int map)
 {
-    TCppWebBrowser *browser[]={Browser1,Browser2};
+    TWebBrowser *browser[]={Browser1,Browser2};
 	IHTMLDocument3 *doc=NULL;
 	IHTMLElement *ele1=NULL;
 	VARIANT var;
@@ -339,7 +339,7 @@ int __fastcall TMapView::GetState(int map)
 //---------------------------------------------------------------------------
 int __fastcall TMapView::ExecFunc(int map, UTF8String func)
 {
-    TCppWebBrowser *browser[]={Browser1,Browser2};
+    TWebBrowser *browser[]={Browser1,Browser2};
     IHTMLWindow2 *win;
     IHTMLDocument2 *doc=NULL;
     VARIANT var;

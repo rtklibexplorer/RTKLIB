@@ -30,7 +30,7 @@ void __fastcall TGoogleMapView::FormShow(TObject *Sender)
 	}
     url="file://"+dir+"\\"+RTKLIB_GM;
     
-    WebBrowser->Navigate(url.c_str());
+    WebBrowser->Navigate(url);
 }
 //---------------------------------------------------------------------------
 int __fastcall TGoogleMapView::GetState(void)

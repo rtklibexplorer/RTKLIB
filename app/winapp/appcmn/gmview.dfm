@@ -98,7 +98,7 @@ object GoogleMapView: TGoogleMapView
     Height = 603
     Align = alClient
     TabOrder = 1
-    object WebBrowser: TCppWebBrowser
+    object WebBrowser: TWebBrowser
       Left = 1
       Top = 1
       Width = 1028

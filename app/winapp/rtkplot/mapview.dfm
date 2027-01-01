@@ -214,7 +214,7 @@ object MapView: TMapView
       Color = clWhite
       ParentBackground = False
       TabOrder = 0
-      object Browser1: TCppWebBrowser
+      object Browser1: TWebBrowser
         Left = 0
         Top = 0
         Width = 502
@@ -242,7 +242,7 @@ object MapView: TMapView
       ParentBackground = False
       TabOrder = 1
       Visible = False
-      object Browser2: TCppWebBrowser
+      object Browser2: TWebBrowser
         Left = 0
         Top = 0
         Width = 502
