@@ -2096,11 +2096,13 @@ static void gen_msm_sig(rtcm_t *rtcm, int sys, int nsat, int nsig, int ncell,
             
             /* subtract phase - psudorange integer cycle offset */
             LLI=data->LLI[j];
-            if ((LLI&1)||fabs(phrng_s-rtcm->cp[data->sat-1][j])>1171.0) {
-                rtcm->cp[data->sat-1][j]=ROUND(phrng_s/lambda)*lambda;
-                LLI|=1;
+            if (phrng_s!=0.0) { /* only if the signal has a carrier phase */
+                if ((LLI&1)||fabs(phrng_s-rtcm->cp[data->sat-1][j])>1171.0) {
+                    rtcm->cp[data->sat-1][j]=ROUND(phrng_s/lambda)*lambda;
+                    LLI|=1;
+                }
+                phrng_s-=rtcm->cp[data->sat-1][j];
             }
-            phrng_s-=rtcm->cp[data->sat-1][j];
             
             lt=locktime_d(data->time,rtcm->lltime[data->sat-1]+j,LLI);
             
