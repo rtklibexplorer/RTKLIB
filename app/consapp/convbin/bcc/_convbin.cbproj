@@ -168,10 +168,6 @@
             <BuildOrder>8</BuildOrder>
             <BuildOrder>3</BuildOrder>
         </CppCompile>
-        <CppCompile Include="..\..\..\..\src\convkml.c">
-            <BuildOrder>-1</BuildOrder>
-            <BuildOrder>1</BuildOrder>
-        </CppCompile>
         <CppCompile Include="..\..\..\..\src\convrnx.c">
             <BuildOrder>11</BuildOrder>
             <BuildOrder>0</BuildOrder>
@@ -443,17 +439,13 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\..\..\src\convkml.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\convrnx.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\ephemeris.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\ionex.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\pntpos.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\preceph.c" Configuration="Release" Class="ProjectFile"/>
-                <DeployFile LocalName="..\..\..\..\src\qzslex.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\binex.c" Configuration="Release" Class="ProjectFile"/>
-                <DeployFile LocalName="..\..\..\..\src\rcv\cmr.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\crescent.c" Configuration="Release" Class="ProjectFile"/>
-                <DeployFile LocalName="..\..\..\..\src\rcv\gw10.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\javad.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\novatel.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\nvs.c" Configuration="Release" Class="ProjectFile"/>
@@ -461,7 +453,6 @@
                 <DeployFile LocalName="..\..\..\..\src\rcv\septentrio.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\skytraq.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\swiftnav.c" Configuration="Release" Class="ProjectFile"/>
-                <DeployFile LocalName="..\..\..\..\src\rcv\tersus.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcv\ublox.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rcvraw.c" Configuration="Release" Class="ProjectFile"/>
                 <DeployFile LocalName="..\..\..\..\src\rinex.c" Configuration="Release" Class="ProjectFile"/>
