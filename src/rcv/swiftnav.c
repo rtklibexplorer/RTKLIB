@@ -1286,19 +1286,19 @@ static int decode_gpsion(raw_t *raw) {
 
   trace(4, "decode_gpsion: len=%d\n", raw->len);
 
-  if ((raw->len) < 72) {
+  if ((raw->len) < 78) {
     trace(2, "decode_gpsion: frame length error: len=%d\n", raw->len);
     return -1;
   }
 
   raw->nav.ion_gps[0] = R8(puiTmp + 6);
   raw->nav.ion_gps[1] = R8(puiTmp + 14);
-  raw->nav.ion_gps[2] = R8(puiTmp + 18);
-  raw->nav.ion_gps[3] = R8(puiTmp + 22);
-  raw->nav.ion_gps[4] = R8(puiTmp + 30);
-  raw->nav.ion_gps[5] = R8(puiTmp + 38);
-  raw->nav.ion_gps[6] = R8(puiTmp + 46);
-  raw->nav.ion_gps[7] = R8(puiTmp + 54);
+  raw->nav.ion_gps[2] = R8(puiTmp + 22);
+  raw->nav.ion_gps[3] = R8(puiTmp + 30);
+  raw->nav.ion_gps[4] = R8(puiTmp + 38);
+  raw->nav.ion_gps[5] = R8(puiTmp + 46);
+  raw->nav.ion_gps[6] = R8(puiTmp + 54);
+  raw->nav.ion_gps[7] = R8(puiTmp + 62);
 
   return 9;
 }
