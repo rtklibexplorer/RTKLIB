@@ -136,8 +136,8 @@ static int decode_sbstype1(const sbsmsg_t *msg, sbssat_t *sbssat)
            if      (i<= 37) sat=satno(SYS_GPS,i);    /*   0- 37: gps */
            else if (i<= 61) sat=satno(SYS_GLO,i-37); /*  38- 61: glonass */
            else if (i<=119) sat=0;                   /*  62-119: future gnss */
-           else if (i<=138) sat=satno(SYS_SBS,i);    /* 120-138: geo/waas */
-           else if (i<=182) sat=0;                   /* 139-182: reserved */
+           else if (i<=158) sat=satno(SYS_SBS,i);    /* 120-158: geo/waas */
+           else if (i<=182) sat=0;                   /* 159-182: reserved */
            else if (i<=192) sat=satno(SYS_SBS,i+10); /* 183-192: qzss ref [2] */
            else if (i<=202) sat=satno(SYS_QZS,i);    /* 193-202: qzss ref [2] */
            else             sat=0;                   /* 203-   : reserved */
