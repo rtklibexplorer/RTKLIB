@@ -3271,7 +3271,6 @@ static int decode_geonav(raw_t *raw)
 static int decode_sbsfast(raw_t *raw)
 {
     int i, j, no;
-    int prn, sat;
     uint8_t sbLength, sbCount, iodf, type;
     double prc_old, dt;
     gtime_t t0_old;
@@ -3285,13 +3284,14 @@ static int decode_sbsfast(raw_t *raw)
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+6);
-    if (prn < 120) return -1;
-    if (prn > 140) return -1;
-
-    sat = satno(SYS_SBS, prn);
-    if (sat == 0) return -1;
+    // Get satellite number.
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbsfast svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     if (raw->outtype) {
         sprintf(raw->msgtype, "SBF SBAS Ionosphere Fast Correction from PRN=%d", prn);
@@ -3338,7 +3338,7 @@ static int decode_sbsfast(raw_t *raw)
 /* decode type 1: prn masks --------------------------------------------------*/
 static int decode_sbsprnmask(raw_t *raw)
 {
-    int i, n, sat, prn;
+    int i, n;
     uint8_t *p = raw->buff+8;
 
     trace(4, "SBF decode_sbsprnmask:\n");
@@ -3349,10 +3349,14 @@ static int decode_sbsprnmask(raw_t *raw)
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+6);
-    if (prn < 120) return -1;
-    if (prn > 139) return -1;
+    // Get satellite number.
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbsprnmask svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     raw->nav.sbssat.iodp = U1(p+7);
     raw->nav.sbssat.nsat = U1(p+8);
@@ -3366,8 +3370,8 @@ static int decode_sbsprnmask(raw_t *raw)
        if      (i<= 37) sat = satno(SYS_GPS, i);    /*   0- 37: GPS */
        else if (i<= 61) sat = satno(SYS_GLO, i-37); /*  38- 61: GLONASSs */
        else if (i<=119) sat = 0;                    /*  62-119: future GNSS */
-       else if (i<=138) sat = satno(SYS_SBS, i);    /* 120-138: geo/waas */
-       else if (i<=182) sat = 0;                    /* 139-182: reserved */
+       else if (i<=158) sat = satno(SYS_SBS, i);    /* 120-158: geo/waas */
+       else if (i<=182) sat = 0;                    /* 159-182: reserved */
        else if (i<=192) sat = satno(SYS_SBS, i+10); /* 183-192: QZSS ref [2] */
        else if (i<=202) sat = satno(SYS_QZS, i);    /* 193-202: QZSS ref [2] */
        else             sat = 0;                    /* 203-   : reserved */
@@ -3382,7 +3386,7 @@ static int decode_sbsprnmask(raw_t *raw)
 /* decode type 6: integrity info ---------------------------------------------*/
 static int decode_sbsintegriy(raw_t *raw)
 {
-    int i, prn;
+    int i;
     uint8_t *p = raw->buff+6;
     uint8_t iodf[4], udre;
 
@@ -3395,10 +3399,14 @@ static int decode_sbsintegriy(raw_t *raw)
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+8);
-    if (prn < 120) return -1;
-    if (prn > 139) return -1;
+    // Get satellite number
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbsintegrity svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     if (raw->outtype) {
         sprintf(raw->msgtype, "SBF SABS Integrity Data from PRN=%d", prn);
@@ -3420,9 +3428,8 @@ static int decode_sbsintegriy(raw_t *raw)
 /* decode type 7: fast correction degradation factor -------------------------*/
 static int decode_sbsfastcorrdegr(raw_t *raw)
 {
-    int i,prn;
+    int i;
     uint8_t *p = raw->buff+6;
-
 
     trace(4, "SBF decode_sbsfastcorrdegr:\n");
 
@@ -3432,10 +3439,14 @@ static int decode_sbsfastcorrdegr(raw_t *raw)
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+8);
-    if (prn < 120) return -1;
-    if (prn > 139) return -1;
+    // Get satellite number.
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbsfastcorrdegr svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     if (raw->outtype) {
         sprintf(raw->msgtype, "SBF SBAS Fast Correction Degradation Factor from PRN=%d", prn);
@@ -3454,7 +3465,7 @@ static int decode_sbsfastcorrdegr(raw_t *raw)
 /* decode type 26: ionospheric delay corrections -----------------------------*/
 static int decode_sbsionodelay(raw_t *raw)
 {
-    int i, j, give, prn;
+    int i, j, give;
     int band;
     uint8_t *p = raw->buff+8, sbLength, count;
 
@@ -3466,10 +3477,14 @@ static int decode_sbsionodelay(raw_t *raw)
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+6);
-    if (prn < 120) return -1;
-    if (prn > 139) return -1;
+    // Get satellite number.
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbsionodelay svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     if (raw->outtype) {
         sprintf(raw->msgtype, "SBF SBAS Ionospheric Delay Correction from PRN=%d", prn);
@@ -3511,7 +3526,7 @@ static int decode_sbsionodelay(raw_t *raw)
 static int decode_sbsigpmask(raw_t *raw) /* TODO: verify this function */
 {
     const sbsigpband_t *b;
-    int i, j, n, m, prn;
+    int i, j, n, m;
     uint8_t band;
 
     uint8_t *p = raw->buff+8;
@@ -3524,10 +3539,14 @@ static int decode_sbsigpmask(raw_t *raw) /* TODO: verify this function */
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+6);
-    if (prn < 120) return -1;
-    if (prn > 139) return -1;
+    // Get satellite number.
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbsigpmask svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     if (raw->outtype) {
         sprintf(raw->msgtype, "SBF SBAS Ionospheric Grid Points from PRN=%d", prn);
@@ -3560,7 +3579,7 @@ static int decode_sbsigpmask(raw_t *raw) /* TODO: verify this function */
 /* decode long term correction ------------------------------------------*/
 static int decode_sbslongcorrh(raw_t* raw)
 {
-    int prn, i;
+    int i;
     uint8_t *p = raw->buff+8;
     uint8_t count, sbLength, no;
 
@@ -3572,10 +3591,14 @@ static int decode_sbslongcorrh(raw_t* raw)
         return -1;
     }
 
-    /* get satellite number */
-    prn = U1(p+6);
-    if (prn < 120) return -1;
-    if (prn > 139) return -1;
+    // Get satellite number.
+    unsigned svid = U1(raw->buff + 14);
+    unsigned sat = svid2sat(svid);
+    int prn;
+    if (sat == 0 || satsys(sat, &prn) != SYS_SBS) {
+      trace(2, "SBF decode_sbslongcorrh svid error: svid=%u\n", svid);
+      return -1;
+    }
 
     if (raw->outtype) {
         sprintf(raw->msgtype, "SBF SBAS Long Term Corrections from PRN=%d", prn);
