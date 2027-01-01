@@ -77,3 +77,7 @@ add_test(NAME geoid_test COMMAND t_geoid WORKING_DIRECTORY ${CMAKE_CURRENT_SOURC
 add_test(NAME ppp_test COMMAND t_ppp WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME ionex_test COMMAND t_ionex WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME tle_test COMMAND t_tle WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(t_sbas t_sbas.c)
+target_link_libraries(t_sbas rtklib)
+add_test(NAME sbas_mask_change COMMAND t_sbas)
