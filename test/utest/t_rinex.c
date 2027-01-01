@@ -196,6 +196,26 @@ void utest5(void)
 
     printf("%s utest5 : OK\n",__FILE__);
 }
+/* readrnx(): ionosphere parameters of RINEX 4 nav */
+void utest_ion4(void)
+{
+    char file[]="../data/rinex/ion_400.rnx";
+    double gps[]={3.259629011154e-08,7.450580596924e-09,-1.788139343262e-07,0.0,
+                  1.351680000000e+05,0.0,-2.621440000000e+05,1.310720000000e+05};
+    double gal[]={1.607500000000e+02,3.710937500000e-01,9.063720703125e-03};
+    double cmp[]={4.190951585770e-08,4.395842552185e-07,-2.861022949219e-06,
+                  3.576278686523e-06,8.396800000000e+04,9.994240000000e+05,
+                  -7.798784000000e+06,8.323072000000e+06};
+    nav_t nav={0};
+    int i;
+
+    readrnx(file,1,"",NULL,&nav,NULL);
+    for (i=0;i<8;i++) assert(nav.ion_gps[i]==gps[i]);
+    for (i=0;i<3;i++) assert(nav.ion_gal[i]==gal[i]);
+    for (i=0;i<8;i++) assert(nav.ion_cmp[i]==cmp[i]);
+    assert(nav.ng==1&&nav.geph[0].sat==satno(SYS_GLO,1));
+    printf("%s utest_ion4 : OK\n",__FILE__);
+}
 /* outrnxnavb() */
 void utest6(void)
 {
@@ -215,6 +235,7 @@ int main(int argc, char **argv)
     utest3();
     utest4();
     utest5();
+    utest_ion4();
     utest6();
     return 0;
 }
