@@ -151,11 +151,28 @@ static void utest3(void)
     }
     fprintf(OUT,"%s utest3 : OK\n",__FILE__);
 }
+/* tle_pos() with a circular orbit -------------------------------------------*/
+static void utest4(void)
+{
+    const double ep[6]={2026,1,1};
+    tle_t tle={0};
+    double rs[6];
+    int stat;
+
+    stat=tle_read("../data/tle/tle_circular.txt",&tle);
+        assert(stat);
+    stat=tle_pos(utc2gpst(epoch2time(ep)),"CIRCULAR","","",&tle,NULL,rs);
+        assert(stat);
+        assert(fabs(norm(rs,3)/1e3-6796.9)<1.0);
+
+    fprintf(OUT,"%s utest4 : OK\n",__FILE__);
+}
 /* main ----------------------------------------------------------------------*/
 int main(int argc, char **argv)
 {
     utest1();
     utest2();
     utest3();
+    utest4();
     return 0;
 }
