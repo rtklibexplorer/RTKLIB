@@ -1123,7 +1123,7 @@ static int decode_galnav(raw_t *raw) {
     }
   }
 
-  source = puiTmp[156];
+  source = puiTmp[152];
   eph.code = (1 == source) ? 0x2 : 0x5;
 
   trace(3, "decode_galnav: decoded eph for E%02d\n", prn);
