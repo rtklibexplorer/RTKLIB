@@ -307,7 +307,7 @@ static int decode_gpsephb(raw_t* raw)
 
     eph.sat = sat;
     eph.code = 0;
-    eph.iodc = eph.iode;
+    eph.svh = health;
     tow = time2gpst(raw->time, &week);
     eph.week = week; /* gps-week = gal-week */
     eph.toe = gpst2time(eph.week, eph.toes);
@@ -627,7 +627,7 @@ static int decode_qzssephb(raw_t* raw) {
 
     eph.sat = sat;
     eph.code = 0;
-    eph.iodc = eph.iode;
+    eph.svh = health;
     tow = time2gpst(raw->time, &week);
     eph.week = week; /* gps-week = gal-week */
     eph.toe = gpst2time(eph.week, eph.toes);
