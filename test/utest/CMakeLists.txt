@@ -63,6 +63,9 @@ target_link_libraries(t_ionex m ${BASE_LIBRARIES})
 add_executable(t_tle t_tle.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/rinex.c ${RTKLBI_DIR}/ephemeris.c ${RTKLBI_DIR}/sbas.c ${RTKLBI_DIR}/preceph.c ${RTKLBI_DIR}/tle.c)
 target_link_libraries(t_tle m ${BASE_LIBRARIES})
 
+add_executable(t_pntpos t_pntpos.c ${RTKLBI_DIR}/rtkcmn.c ${RTKLBI_DIR}/trace.c ${RTKLBI_DIR}/ephemeris.c ${RTKLBI_DIR}/preceph.c ${RTKLBI_DIR}/sbas.c ${RTKLBI_DIR}/ionex.c ${RTKLBI_DIR}/pntpos.c)
+target_link_libraries(t_pntpos m ${BASE_LIBRARIES})
+
 
 add_test(NAME matrix_test COMMAND t_matrix WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME time_test COMMAND t_time WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
@@ -77,3 +80,4 @@ add_test(NAME geoid_test COMMAND t_geoid WORKING_DIRECTORY ${CMAKE_CURRENT_SOURC
 add_test(NAME ppp_test COMMAND t_ppp WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME ionex_test COMMAND t_ionex WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME tle_test COMMAND t_tle WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME pntpos_test COMMAND t_pntpos WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
