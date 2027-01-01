@@ -46,9 +46,9 @@ TMainWindow *MainWindow;
 
 static int abortf=0;
 
-// show message in message area ---------------------------------------------
 extern "C" {
-extern int showmsg(const char *format,...)
+// Show message in message area ---------------------------------------------
+int showmsg(const char *format,...)
 {
 	static int i=0;
 	va_list arg;
@@ -58,7 +58,17 @@ extern int showmsg(const char *format,...)
 	if (++i%100==0) Application->ProcessMessages();
 	return abortf;
 }
+
+// Set time span of progress bar --------------------------------------------
+void settspan(gtime_t ts, gtime_t te)
+{
 }
+// Set current time to show progress ----------------------------------------
+void settime(gtime_t time)
+{
+}
+} // extern "C"
+
 // constructor --------------------------------------------------------------
 __fastcall TMainWindow::TMainWindow(TComponent* Owner)
 	: TForm(Owner)
