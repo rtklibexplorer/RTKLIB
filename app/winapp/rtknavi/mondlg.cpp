@@ -368,7 +368,7 @@ void __fastcall TMonitorDialog::ShowRtk(void)
 	AnsiString freq[]={"-","L1","L1+L2","L1+L2+L3","L1+L2+L3+L4","L1+L2+L3+L4+L5",""};
 	double *del,*off,runtime,rt[3]={0},dop[4]={0};
 	double azel[MAXSAT*2],pos[3],vel[3],rr[3]={0},enu[3]={0};
-	int i,j,k,thread,cycle,state,rtkstat,nsat0,nsat1,prcout,nave;
+	int i,j,k,cycle,state,rtkstat,nsat0,nsat1,prcout,nave;
 	int cputime,nb[3]={0},nmsg[3][10]={{0}},ne;
 	char tstr[40],*ant,id[8],s1[40]="-",s2[40]="-",s3[40]="-";
 	char file[1024]="";
@@ -382,7 +382,7 @@ void __fastcall TMonitorDialog::ShowRtk(void)
 	rtksvrlock(&rtksvr); // lock
 	
 	*rtk=rtksvr.rtk;
-	thread=(int)rtksvr.thread;
+	void *thread=rtksvr.thread;
 	cycle=rtksvr.cycle;
 	state=rtksvr.state;
 	rtkstat=rtksvr.rtk.sol.stat;
@@ -440,7 +440,7 @@ void __fastcall TMonitorDialog::ShowRtk(void)
 	Tbl->Cells[1][i++]=s.sprintf("%s %s",VER_RTKLIB,PATCH_LEVEL);
 	
 	Tbl->Cells[0][i  ]="RTK Server Thread";
-	Tbl->Cells[1][i++]=s.sprintf("%d",thread);
+	Tbl->Cells[1][i++]=s.sprintf("%p",thread);
 	
 	Tbl->Cells[0][i  ]="RTK Server State";
 	Tbl->Cells[1][i++]=svrstate[state];
