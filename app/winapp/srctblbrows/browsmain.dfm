@@ -12,10 +12,8 @@ object MainForm: TMainForm
   Font.Name = 'Tahoma'
   Font.Style = []
   Menu = MainMenu
-  OldCreateOrder = False
   OnClose = FormClose
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object Panel1: TPanel
     Left = 0
@@ -27,6 +25,7 @@ object MainForm: TMainForm
     Color = clWhite
     ParentBackground = False
     TabOrder = 0
+    ExplicitWidth = 628
     object BtnList: TSpeedButton
       Left = 4
       Top = 2
@@ -111,8 +110,8 @@ object MainForm: TMainForm
       OnClick = TypeNetClick
     end
     object TypeSrc: TSpeedButton
-      Left = 400
-      Top = 0
+      Left = 610
+      Top = 3
       Width = 25
       Height = 22
       Hint = 'Source Table'
@@ -209,6 +208,8 @@ object MainForm: TMainForm
     Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goColSizing, goEditing]
     TabOrder = 3
     OnMouseDown = Table2MouseDown
+    ExplicitWidth = 628
+    ExplicitHeight = 265
     ColWidths = (
       80
       111
@@ -250,6 +251,8 @@ object MainForm: TMainForm
     ScrollBars = ssBoth
     TabOrder = 4
     WordWrap = False
+    ExplicitWidth = 628
+    ExplicitHeight = 265
   end
   object Table1: TStringGrid
     Left = 0
@@ -270,6 +273,8 @@ object MainForm: TMainForm
     Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goColSizing, goEditing]
     TabOrder = 2
     OnMouseDown = Table1MouseDown
+    ExplicitWidth = 628
+    ExplicitHeight = 265
     ColWidths = (
       112
       40
@@ -311,6 +316,8 @@ object MainForm: TMainForm
     TabOrder = 1
     OnMouseDown = Table0MouseDown
     OnSelectCell = Table0SelectCell
+    ExplicitWidth = 628
+    ExplicitHeight = 265
     ColWidths = (
       74
       117
@@ -340,6 +347,8 @@ object MainForm: TMainForm
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 5
+    ExplicitTop = 287
+    ExplicitWidth = 628
     object Panel3: TPanel
       Left = 0
       Top = 0
@@ -352,6 +361,7 @@ object MainForm: TMainForm
       Color = clWhite
       ParentBackground = False
       TabOrder = 0
+      ExplicitWidth = 628
       object Message: TLabel
         Left = 4
         Top = 2

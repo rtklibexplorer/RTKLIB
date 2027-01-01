@@ -59,7 +59,7 @@
 #include "mapview.h"
 #include "viewer.h"
 #include "vmapdlg.h"
-#pragma link "SHDocVw_OCX"
+#pragma link "SHDocVw"
 
 #define YLIM_AGE    10.0            // ylimit of age of differential
 #define YLIM_RATIO  20.0            // ylimit of raito factor

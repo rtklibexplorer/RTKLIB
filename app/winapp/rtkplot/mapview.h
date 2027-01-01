@@ -3,10 +3,10 @@
 #define mapviewH
 //---------------------------------------------------------------------------
 #include <System.Classes.hpp>
+#include <SHDocVw.hpp>
 #include <Vcl.Controls.hpp>
 #include <Vcl.StdCtrls.hpp>
 #include <Vcl.Forms.hpp>
-#include "SHDocVw_OCX.h"
 #include <Vcl.ExtCtrls.hpp>
 #include <Vcl.OleCtrls.hpp>
 #include <Vcl.Buttons.hpp>
@@ -16,7 +16,7 @@ class TMapView : public TForm
 __published:
 	TPanel *Panel1;
 	TPanel *Panel2;
-	TCppWebBrowser *Browser1;
+	TWebBrowser *Browser1;
 	TPanel *Panel5;
 	TButton *BtnClose;
 	TTimer *Timer1;
@@ -24,7 +24,7 @@ __published:
 	TSpeedButton *BtnZoomIn;
 	TSpeedButton *BtnZoomOut;
 	TButton *BtnOpt;
-	TCppWebBrowser *Browser2;
+	TWebBrowser *Browser2;
 	TRadioButton *MapSel1;
 	TRadioButton *MapSel2;
 	TPanel *Panel3;

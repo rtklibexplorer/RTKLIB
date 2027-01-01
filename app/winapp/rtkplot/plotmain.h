@@ -16,7 +16,7 @@
 #include "console.h"
 #include "rtklib.h"
 #include <ExtDlgs.hpp>
-#include "SHDocVw_OCX.h"
+#include <SHDocVw.hpp>
 #include <Vcl.OleCtrls.hpp>
 #include <Vcl.FileCtrl.hpp>
 
