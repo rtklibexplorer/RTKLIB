@@ -1,9 +1,17 @@
 
 set(RTKLBI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../src)
 
-find_package(BLAS   REQUIRED)
-find_package(LAPACK REQUIRED)
-set(BASE_LIBRARIES ${BLAS_LIBRARIES} ${LAPACK_LIBRARIES})
+# BLAS/LAPACK are optional: rtkcmn.c only uses them when built with -DLAPACK
+# and otherwise falls back to its internal matrix routines. Embedded SDPs
+# (e.g. QNX) and minimal hosts do not ship them.
+find_package(BLAS   QUIET)
+find_package(LAPACK QUIET)
+if(BLAS_FOUND AND LAPACK_FOUND)
+    set(BASE_LIBRARIES ${BLAS_LIBRARIES} ${LAPACK_LIBRARIES})
+else()
+    set(BASE_LIBRARIES "")
+    message(STATUS "BLAS/LAPACK not found: unit tests use rtklib's internal matrix routines")
+endif()
 
 set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/test/utest)
 

@@ -38,7 +38,7 @@ void utest1(void)
     char *file1="../data/sp3/igs15904.sp4";
     char *file2="../data/sp3/igs15904.sp3";
     char *file3="../data/sp3/igs1590*.sp3";
-    nav_t nav={0};
+    static nav_t nav={0};
 
     printf("file=%s\n",file1);
     readsp3(file1,&nav,0);
@@ -63,7 +63,7 @@ void utest2(void)
     double ep2[]={2006,11,4,23,59,59};
     char *file1="../data/sp3/igs06.atx";
     char *file2="../../data/ant/igs14.atx";
-    pcvs_t pcvs={0};
+    static pcvs_t pcvs={0};
     pcv_t *pcv;
     gtime_t time;
     int i,stat;
@@ -93,7 +93,7 @@ void utest3(void)
     char *file1="../data/sp3/igs15904.cls";
     char *file2="../data/sp3/igs15904.clk";
     char *file3="../data/sp3/igs1590*.clk";
-    nav_t nav={0};
+    static nav_t nav={0};
 
     printf("file=%s\n",file1);
     readrnxc(file1,&nav);
@@ -119,7 +119,7 @@ void utest4(void)
     FILE *fp;
     char *file1="../data/sp3/igs1590*.sp3"; /* 2010/7/1 */
     char *file2="../data/sp3/igs1590*.clk"; /* 2010/7/1 */
-    nav_t nav={0};
+    static nav_t nav={0};
     int i,j,stat,sat;
     double ep[]={2010,7,1,0,0,0};
     double rs[6]={0},dts[2]={0};
@@ -160,9 +160,9 @@ void utest5(void)
     char *file2="../data/sp3/igs1590*.clk"; /* 2010/7/1 */
     char *file3="../../data/ant/igs14.atx";
     char *file4="../data/rinex/brdc*.10n";
-    pcvs_t pcvs={0};
+    static pcvs_t pcvs={0};
     pcv_t *pcv;
-    nav_t nav={0};
+    static nav_t nav={0};
     int i,stat,sat,svh;
     double ep[]={2010,7,1,0,0,0};
     double rs1[6]={0},dts1[2]={0},rs2[6]={0},dts2[2]={0};

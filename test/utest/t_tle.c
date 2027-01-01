@@ -41,7 +41,7 @@ static void utest1(void)
     const char *file1="../data/tle/tle_sgp4.err";
     const char *file2="../data/tle/tle_sgp4.txt";
     const char *file3="../data/tle/tle_nav.txt";
-    tle_t tle={0};
+    static tle_t tle={0};
     int stat;
 
     stat=tle_read(file1,&tle);
@@ -66,7 +66,7 @@ static void utest2(void)
 {
     const char *file2="../data/tle/tle_sgp4.txt";
     const double ep0[6]={1980,10,1};
-    tle_t tle={0};
+    static tle_t tle={0};
     gtime_t epoch;
     double min,rs[6];
     int i,stat;
@@ -100,9 +100,9 @@ static void utest3(void)
     const char *file2="../data/tle/TLE_GNSS_20121101.txt";
     const char *file3="../data/tle/igs17127.erp";
     const double ep[6]={2012,10,31,0,0,0};
-    nav_t nav={0};
-    erp_t erp={0};
-    tle_t tle={0};
+    static nav_t nav={0};
+    static erp_t erp={0};
+    static tle_t tle={0};
     gtime_t time;
     char sat[8];
     double rs1[6],rs2[6],ds[6],dts[2],var;
