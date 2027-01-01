@@ -692,7 +692,7 @@ static void decode_bdsnav_common(uint8_t *_pBuff, eph_t *_pEph) {
   _pEph->iodc = U2(_pBuff + 147);
 
   _pEph->week = adjgpsweek(uWeekE) - BDS_WEEK_TO_GPS_WEEK;
-  _pEph->toe = gpst2time(_pEph->week, _pEph->toes);
+  _pEph->toe = bdt2gpst(bdt2time(_pEph->week, _pEph->toes)); /* bdt -> gpst */
   _pEph->toc = gpst2time(uWeekC, dToc);
 }
 
