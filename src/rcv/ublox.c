@@ -1270,7 +1270,7 @@ static int decode_trksfrbx(raw_t *raw)
         case SYS_GAL: return decode_inav(raw,sat,13);
         case SYS_CMP: return decode_cnav(raw,sat,13);
         case SYS_GLO: return decode_gnav(raw,sat,13,U1(p+4));
-        case SYS_SBS: return decode_snav(raw,sat,13);
+        case SYS_SBS: return decode_snav(raw,prn,13);
     }
     return 0;
 }
