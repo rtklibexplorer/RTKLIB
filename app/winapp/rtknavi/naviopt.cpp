@@ -37,7 +37,7 @@ static int reconnect    =10000;         /* reconnect interval (ms) */
 static int nmeacycle    =5000;          /* nmea request cycle (ms) */
 static int fswapmargin  =30;            /* file swap marign (s) */
 static int buffsize     =32768;         /* input buffer size (bytes) */
-static int navmsgsel    =0;             /* navigation mesaage select */
+static int navmsgsel    =0;             /* navigation message select */
 static int nmeareq      =0;             /* nmea request type (0:off,1:lat/lon,2:single) */
 static double nmeapos[] ={0,0};         /* nmea position (lat/lon) (deg) */
 static char proxyaddr[MAXSTR]="";       /* proxy address */
@@ -546,7 +546,6 @@ void __fastcall TOptDialog::GetOpt(void)
 	SbasSatE     ->Text     =s.sprintf("%d",PrcOpt.sbassatsel);
 	ProxyAddrE   ->Text     =ProxyAddr;
 	MoniPortE    ->Text     =s.sprintf("%d",MoniPort);
-	SolBuffSizeE ->Text     =s.sprintf("%d",SolBuffSize);
 	PanelStackE  ->ItemIndex=PanelStack;
 	
 	FontLabel1->Font->Assign(PanelFont);
@@ -882,6 +881,15 @@ void __fastcall TOptDialog::LoadOpt(AnsiString file)
 	BLQFile    ->Text			=filopt.blq;
 	LocalDir   ->Text			=filopt.tempdir;
 
+        // Copy in.
+        SvrCycleE->Text = s.sprintf("%d", svrcycle);
+	TimeoutTimeE->Text = s.sprintf("%d", timeout);
+	ReconTimeE->Text = s.sprintf("%d", reconnect);
+	NmeaCycleE->Text = s.sprintf("%d", nmeacycle);
+	FileSwapMarginE->Text = fswapmargin;
+	SvrBuffSizeE->Text = s.sprintf("%d", buffsize);
+	NavSelectS->ItemIndex = navmsgsel;
+
 	ProxyAddrE ->Text                       =proxyaddr;
 
 	ReadAntList();
@@ -983,10 +991,10 @@ void __fastcall TOptDialog::SaveOpt(AnsiString file)
 	timeout     =TimeoutTimeE->Text.ToInt();
 	reconnect   =ReconTimeE  ->Text.ToInt();
 	nmeacycle   =NmeaCycleE  ->Text.ToInt();
+	fswapmargin =FileSwapMarginE->Text.ToInt();
 	buffsize    =SvrBuffSizeE->Text.ToInt();
 	navmsgsel   =NavSelectS  ->ItemIndex;
 	strcpy(proxyaddr,ProxyAddrE_Text.c_str());
-	fswapmargin =FileSwapMarginE->Text.ToInt();
 	prcopt.sbassatsel=SbasSatE->Text.ToInt();
 
 	prcopt.mode		=PosMode	 ->ItemIndex;
