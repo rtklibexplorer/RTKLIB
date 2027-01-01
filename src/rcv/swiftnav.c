@@ -692,7 +692,7 @@ static void decode_bdsnav_common(uint8_t *_pBuff, eph_t *_pEph) {
   _pEph->iodc = U2(_pBuff + 147);
 
   _pEph->week = adjgpsweek(uWeekE) - BDS_WEEK_TO_GPS_WEEK;
-  _pEph->toe = gpst2time(_pEph->week, _pEph->toes);
+  _pEph->toe = bdt2gpst(bdt2time(_pEph->week, _pEph->toes)); /* bdt -> gpst */
   _pEph->toc = gpst2time(uWeekC, dToc);
 }
 
@@ -1123,7 +1123,7 @@ static int decode_galnav(raw_t *raw) {
     }
   }
 
-  source = puiTmp[156];
+  source = puiTmp[152];
   eph.code = (1 == source) ? 0x2 : 0x5;
 
   trace(3, "decode_galnav: decoded eph for E%02d\n", prn);
@@ -1286,19 +1286,19 @@ static int decode_gpsion(raw_t *raw) {
 
   trace(4, "decode_gpsion: len=%d\n", raw->len);
 
-  if ((raw->len) < 72) {
+  if ((raw->len) < 78) {
     trace(2, "decode_gpsion: frame length error: len=%d\n", raw->len);
     return -1;
   }
 
   raw->nav.ion_gps[0] = R8(puiTmp + 6);
   raw->nav.ion_gps[1] = R8(puiTmp + 14);
-  raw->nav.ion_gps[2] = R8(puiTmp + 18);
-  raw->nav.ion_gps[3] = R8(puiTmp + 22);
-  raw->nav.ion_gps[4] = R8(puiTmp + 30);
-  raw->nav.ion_gps[5] = R8(puiTmp + 38);
-  raw->nav.ion_gps[6] = R8(puiTmp + 46);
-  raw->nav.ion_gps[7] = R8(puiTmp + 54);
+  raw->nav.ion_gps[2] = R8(puiTmp + 22);
+  raw->nav.ion_gps[3] = R8(puiTmp + 30);
+  raw->nav.ion_gps[4] = R8(puiTmp + 38);
+  raw->nav.ion_gps[5] = R8(puiTmp + 46);
+  raw->nav.ion_gps[6] = R8(puiTmp + 54);
+  raw->nav.ion_gps[7] = R8(puiTmp + 62);
 
   return 9;
 }
