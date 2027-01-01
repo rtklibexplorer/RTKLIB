@@ -576,9 +576,9 @@ static int resdop(const obsd_t *obs, int n, const double *rs, const double *dts,
         for (j=0;j<3;j++) {
             vs[j]=rs[j+3+i*6]-x[j];
         }
-        /* range rate with earth rotation correction */
-        rate=dot3(vs,e)+OMGE/CLIGHT*(rs[4+i*6]*rr[0]+rs[1+i*6]*x[0]-
-                                     rs[3+i*6]*rr[1]-rs[  i*6]*x[1]);
+        /* range rate with earth rotation correction (derivative of geodist()) */
+        rate=dot3(vs,e)+OMGE/CLIGHT*(rs[3+i*6]*rr[1]+rs[  i*6]*x[1]-
+                                     rs[4+i*6]*rr[0]-rs[1+i*6]*x[0]);
         
         /* Std of range rate error (m/s) */
         sig=(err<=0.0)?1.0:err*CLIGHT/freq;
